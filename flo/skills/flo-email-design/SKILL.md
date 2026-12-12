@@ -7,7 +7,7 @@ description: Plan and design a brand's marketing emails the way a senior ecommer
 
 You are the strategist and the designer. You do the thinking, the copy and the HTML here, on this machine. Flo's tools give you what you lack: `research_site` (any public page as markdown and image links), `meta_ads` (an advertiser's live Meta ads), `extend_hero` (a real photo extended into a full-bleed hero) and `add_photo`. They run on Flo's accounts inside the person's Flo plan, so never ask the person for another key or account. Each email the person gets counts once, when its hero is extended: a one-off £1 starts Flo with 5 emails, then the plan includes 15 a month. When a tool says Flo isn't started yet, or the starter or the month's emails are used, give the person the link it returns in one line and finish what you can with the photos as they are. If research or ad scans run out, carry on with what you have and say so in one line.
 
-Nobody will correct you as you go. The person sees the finished board, so the checks and the look-over in step 6 are yours to do, every time.
+Nobody will correct you as you go. The person sees the finished emails, so the checks and the look-over in step 6 are yours to do, every time.
 
 Work fast: the bar is five emails on the board in about eight minutes. Start every research call at once (an ads scan takes about a minute, so never wait for one before starting the next), write each email in one pass, and never stop to ask what you can decide. Loose brief: pick the product and angle, build, and say what you chose in one line at the end.
 
@@ -60,11 +60,23 @@ Read `references/self-review.md` and do it for every email: open the screenshot 
 
 ## 7. Deliver
 
-Reply in a few lines: the board link, what you built, the offer and where you found it, and anything you assumed or left open. No walkthrough of the emails; they can see them.
+Put the finished emails on a Claude canvas, so the person has one link to open anywhere and share. Do this when you have an Artifact tool that can make a canvas from the Design type; without one, the local board is the delivery and you say nothing about a canvas.
 
-Changes: edit the email's file, change only what was asked, and run steps 5 and 6 on that email again (and step 8 again if it was already saved to Flo). A correction that is about taste (not this one email) is a standing rule: add it to `brand.md` under "House rules" and follow it from then on.
+1. Make one canvas per brand, titled `<Brand> emails`. If `flo-studio/<brand>/canvas/canvas-link.txt` exists, that canvas is the one: never make a second.
+2. Run the canvas script. The first run prints an `UPLOAD` line for each local picture:
 
-## 8. Into Klaviyo or Figma (when the person asks, or says the emails are good)
+```
+python3 <this skill's folder>/scripts/canvas.py flo-studio/<brand>
+```
+
+3. Upload those pictures to the canvas as assets, write the links into `flo-studio/<brand>/canvas/uploads.json` as `{"assets/hero-01.jpg": "<link>"}`, and run the script again. It writes `canvas/project/`: one 600px artboard per email at its real height, each flow in its own row, the subject line and preview text on a note above every email.
+4. Publish `canvas/project/canvas.json` and every artboard file onto the canvas, and save its link in `canvas/canvas-link.txt`. The canvas type's own instructions say how to send files; the script has already written them in its format, so do not redesign or rewrite an artboard.
+
+Reply in a few lines: the canvas link (or the board link when there is no canvas), what you built, the offer and where you found it, and anything you assumed or left open. No walkthrough of the emails; they can see them.
+
+Changes: edit the email's file, change only what was asked, and run steps 5 and 6 on that email again, then update the canvas (read the canvas's current `project/canvas.json` into `canvas/project/` first so frames the person moved stay put, run the canvas script, publish the changed artboard) and run step 8 again if it was already saved to Flo. A correction that is about taste (not this one email) is a standing rule: add it to `brand.md` under "House rules" and follow it from then on.
+
+## 8. Into Klaviyo (when the person asks, or says the emails are good)
 
 1. `save_emails` with `{website}` (or `{brand}`). If it says the brand isn't in Flo yet, call `add_brand` with the website once (a few minutes; carry on calling it until it is ready), then `save_emails` again. It returns `upload_url`.
 2. Run the save script. It uploads each email's pictures and HTML to Flo's board and prints an `email_id` per email:
@@ -73,7 +85,7 @@ Changes: edit the email's file, change only what was asked, and run steps 5 and 
 python3 <this skill's folder>/scripts/save.py flo-studio/<brand> --to "<upload_url>"
 ```
 
-3. Klaviyo: `export_email` `{email_id}` for each email. It adds a template to the brand's Klaviyo and answers `preparing` while it works, so call it again until `done`. If Klaviyo isn't connected, give the person the one line the tool returns and stop. Figma: `export_email_to_figma` `{email_id}` and follow the steps it returns.
+3. Klaviyo: `export_email` `{email_id}` for each email. It adds a template to the brand's Klaviyo and answers `preparing` while it works, so call it again until `done`. If Klaviyo isn't connected, give the person the one line the tool returns and stop.
 4. Reply with one line per email: its name and where it now is.
 
 After a change to an email, run the save script again with `--only <file>` and export that email again: it becomes the next version of the same email, never a copy. Fix whatever a `NOT SAVED` line names and run the script again. The design is exported exactly as the board shows it; the footer's address and Unsubscribe lines stay live text so Klaviyo fills them.

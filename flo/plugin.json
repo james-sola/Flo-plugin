@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "flo",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "description": "Design on-brand marketing emails with your own AI and Flo's studio: brand kit, real photos, design checks, Klaviyo export.",
   "author": { "name": "Flo", "url": "https://tryfloai.com" },
   "homepage": "https://tryfloai.com/plugin",

@@ -27,4 +27,5 @@ Sign in to Flo when Claude asks. Your board opens with each email as it's made.
 - `/flo:setup-brand yourbrand.com`: read the site and set up the brand kit
 - `/flo:flow welcome flow for yourbrand.com`: design a whole flow
 - `/flo:month yourbrand.com`: plan and design a month of campaigns
-- `/flo:export`: save the emails to Flo and send them to Klaviyo or Figma
+- `/flo:canvas`: put the emails on a Claude canvas you can share
+- `/flo:export`: save the emails to Flo and send them to Klaviyo

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Save a brand's emails from the local board into Flo, ready for Klaviyo and Figma.
+"""Save a brand's emails from the local board into Flo, ready for Klaviyo.
 
     python3 save.py flo-studio/<brand> --to "<upload_url from the save_emails tool>"
     python3 save.py flo-studio/<brand> --to "<upload_url>" --only 02-mechanism.html
