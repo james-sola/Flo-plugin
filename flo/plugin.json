@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "flo",
+  "version": "0.2.7",
+  "description": "Design on-brand marketing emails with your own AI and Flo's studio: brand kit, real photos, design checks, Klaviyo export.",
+  "author": { "name": "Flo", "url": "https://tryfloai.com" },
+  "homepage": "https://tryfloai.com/plugin",
+  "license": "Proprietary",
+  "keywords": ["email", "klaviyo", "ecommerce", "marketing", "design"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Flo",
+        "shortDescription": "On-brand emails into Klaviyo",
+        "longDescription": "Your AI writes the email. Flo makes it look incredible. Flo gives your ChatGPT, Codex or Claude each brand's kit (logo, fonts, colours, real product photos and packs), draws your design with locked components, checks it on desktop and mobile, saves it to the brand's board and exports it to Klaviyo as a template. Flo never sends or schedules anything.",
+        "developerName": "Flo",
+        "category": "Productivity",
+        "capabilities": ["Design marketing emails", "Brand kits", "Klaviyo templates"],
+        "websiteURL": "https://tryfloai.com/plugin",
+        "supportURL": "https://tryfloai.com/support",
+        "privacyPolicyURL": "https://tryfloai.com/privacy",
+        "termsOfServiceURL": "https://tryfloai.com/terms",
+        "defaultPrompt": [
+          "Design a Black Friday email for my best seller",
+          "Make a launch email for our new product",
+          "Turn this copy into an on-brand email"
+        ],
+        "brandColor": "#191512",
+        "logo": "./assets/flo.png",
+        "composerIcon": "./assets/flo.svg"
+      }
+    }
+  }
+}

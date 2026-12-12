@@ -1,0 +1,11 @@
+{
+  "name": "flo",
+  "owner": { "name": "Flo" },
+  "plugins": [
+    {
+      "name": "flo",
+      "source": "./flo",
+      "description": "Design on-brand marketing emails with Flo's studio and export them to Klaviyo."
+    }
+  ]
+}

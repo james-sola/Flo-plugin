@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "flo": {
+      "type": "http",
+      "url": "https://tryfloai.com/mcp/plugin"
+    }
+  }
+}

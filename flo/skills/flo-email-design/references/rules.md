@@ -1,0 +1,60 @@
+# The rules
+
+Every one of these came from a real correction. They apply to every email. `check.py` fails the ones code can see; the rest are yours to see in the screenshots.
+
+## Above the fold
+- Logo centred at the top, then the headline, one supporting line, and the button: all visible on a phone without scrolling.
+- A striking real photograph, full bleed, behind all of it. Header text and button centred.
+- The header logo is the same colour as the headline. Navy headline, navy logo. White headline, white logo. Recolour the wordmark through its alpha channel; never leave a dark logo on a dark photo.
+- No eyebrow: no small upper-case or letter-spaced line above the headline. No "Day 2 of 5".
+- At most one round badge (a circular sticker such as "100-day guarantee") in an email, and only for a second fact the headline does not already say. At most one ticker.
+
+## Words
+- Benefit headline in short giant lines. No price in the headline (sale emails are the exception, below).
+- Lead with the same pain or dream outcome the brand's site hero and live ads lead with, in the customers' own words.
+- No em dashes or en dashes anywhere, including the subject and preview.
+- Subject line and preview text for every email. The preview adds what the subject leaves out, 40 to 110 characters.
+- Every email has its own angle. No heading is used twice in a flow.
+- Offers are true. The hero offer is the live sale or ad offer, otherwise the site's welcome offer. Never "when you register". No deadline or "last chance" when the offer does not end.
+- Never invent a product, price, offer, code, review, star rating, statistic, ranking or guarantee. If the site does not say it, the email does not say it.
+
+## Buttons
+- A button above the fold and the same button again at the end, at least.
+- Button copy is the benefit or the offer in the customer's voice: "Claim my 50% off", "Try it risk-free", "Find my formula". Never "Buy now", "Shop now" or "Learn more". No price on a button unless the price itself is the offer.
+- The button links to the site's main action: its buy page, its membership page, its quiz. Never a side page.
+- Nothing sits beside a button on its line: no price, note or second link.
+- The button never blends in. Nothing next to it shares its colour (no black card beside a black button). It is the highest-contrast thing in its area.
+- Button shape and type follow the brand's site. So does its colour, when that colour stands out on every hero of the flow. When it does not, contrast wins: use the site's next button style (most sites have a light and a dark one). The shape, size and type are locked across the flow; the fill may flip between that light and dark pair, so a dark hero gets the light button and a light hero the dark one. Never drop the best photo to keep one fill.
+
+## Hero and photos
+- Seamless hero: the type sits on the photo's own extended backdrop, never on a separate band above the photo. See `hero.md`.
+- No abrupt transition where a photo ends: it ends on a clean edge into a ground of the same colour, or carries on as the ground. No gradient over the hero, no fade to hide a seam, no gradient into the footer.
+- Type never sits over a face, a product or a busy part of a photo.
+- The hero photo shows the product, or a person with it. An ingredient or texture on its own is a section photo, never a hero.
+- Real brand photos and logos only. Never redraw a product, a pack or a logo. Products at real scale.
+- No person or product cropped or cut off, in any photo. Faces whole, packs whole.
+- No photo used twice in an email or across a flow (small plain packshots in a product or price row may repeat). Ad creative with baked-in text is never placed as it is.
+- Welcome email 1: the hero shows the core offer and the brand's product range.
+- Every photo in an email shares the hero's light and colour.
+
+## Layout
+- One continuous ground from logo to footer. One equal gap between headline, line, pill and button, and between sections.
+- Three to five sections after the hero, each a different form (benefit cards, a product row, a review, how-it-works steps, a guarantee card, a comparison), building one story to the closing button.
+- Reviews are in the customer's real words and copy the site's own review card: its stars, its name line, its shape. When the site's card is a widget you cannot read, use the plain card in `components.html` with the stars in the brand's colour. They sit in their own container.
+- Glass cards (soft translucent panels) where they suit the brand.
+- A discount code sits alone in its pill as "Use code: CODE". With no code, a short offer pill ("50% off + free shipping"). Terms go outside it as plain copy.
+- Across a flow the header, type, button, card style and footer are locked: write that shared style once and use it word for word in every email's file. The angle, photos, ground colour and the mix of section forms change.
+
+## Sale emails
+- The saving is the headline, in the biggest type: "30% OFF", "UP TO 40% OFF" when only some products are included, or the product's name when the offer covers one product. Never a bare price. When the saving differs by pack, headline the one the brand's ads state if it is true of the entry pack, else "UP TO" the largest.
+- The benefit is the line under it. Products in clear rows with the was price, the now price and the saving. Gifts in a titled list.
+- Flat, clear bands. Clarity beats effects on a sale.
+
+## Footer (the same for every brand)
+- Solid brand colour with a hard top edge: the site's own footer colour, or its darkest brand colour. The small legal text must read easily on it.
+- The big footer logo is the header wordmark.
+- Three stacked outline pill links, about 168 by 44, from the site's own navigation ("Shop all", "The science", "Reviews").
+- Solid social glyphs in the footer's text colour, no circles around them, linking to the brand's real profiles: only the networks the site links to (more glyphs are in `components.html`).
+- `{{ organization.full_address }}` exactly as written, then an underlined Unsubscribe.
+- No "you're getting this because" line.
+- Disclaimers and fine print (12 to 14px) go on their own line right above the footer, never inside it and never tucked under a button mid-email. After the closing button's section is where it belongs.
