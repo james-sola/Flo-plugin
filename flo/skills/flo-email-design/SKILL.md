@@ -27,7 +27,7 @@ It prints `http://localhost:4599` (or the next free port). Leave it running. Eac
 
 ## 2. Set up the brand (once per brand; skip what `flo-studio/<brand>/` already has)
 
-Read `references/research.md` and do all of it: the site (homepage, main product page, reviews, FAQ), the brand's own live ads, two or three competitors' ads, the design tokens, and the photo library with its `library.md`. Write `brand.md` and `research/ads.md`. This is the step that makes the emails the brand's own, so do not thin it out. Run the reads in parallel.
+Read `references/research.md` and do all of it: the site (homepage, main product page, reviews, FAQ), the brand's own live ads, two or three competitors' ads, the design tokens (the homepage read with `design: true`: the site's real fonts role by role, its font files and full-page screenshots), and the photo library with its `library.md`. Write `brand.md` and `research/ads.md`. This is the step that makes the emails the brand's own, so do not thin it out. Run the reads in parallel.
 
 ## 3. Plan
 

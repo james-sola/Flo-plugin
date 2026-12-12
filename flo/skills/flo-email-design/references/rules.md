@@ -18,6 +18,11 @@ Every one of these came from a real correction. They apply to every email. `chec
 - Offers are true. The hero offer is the live sale or ad offer, otherwise the site's welcome offer. Never "when you register". No deadline or "last chance" when the offer does not end.
 - Never invent a product, price, offer, code, review, star rating, statistic, ranking or guarantee. If the site does not say it, the email does not say it.
 
+## Type
+- The brand's real fonts only, loaded from the site's own files with `@font-face` (`research_site` with `design: true` lists them). Never a stand-in (Inter, Georgia, Helvetica or a "close" Google font).
+- Each face in the role the site gives it: the hero face only for the H1 when that is how the site uses it, the section-heading face for H2s, the body face for copy and buttons, with the site's weights, case and letter spacing.
+- Headline lines never touch. Set line-height from the font's real letters (figures, "$" and descenders included) at both widths; the check fails overlapping lines.
+
 ## Buttons
 - A button above the fold and the same button again at the end, at least.
 - Button copy is the benefit or the offer in the customer's voice: "Claim my 50% off", "Try it risk-free", "Find my formula". Never "Buy now", "Shop now" or "Learn more". No price on a button unless the price itself is the offer.

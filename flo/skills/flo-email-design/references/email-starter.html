@@ -6,6 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EMAIL TITLE</title>
 <style>
+  /* The site's own font files, from research_site with design: true (font_faces): one
+     @font-face per weight used. Never a stand-in: the check fails when a font did not load. */
+  @font-face { font-family: "Brand Display"; src: url("https://cdn.example.com/fonts/display-700.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+  @font-face { font-family: "Brand Sans"; src: url("https://cdn.example.com/fonts/sans-400.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "Brand Sans"; src: url("https://cdn.example.com/fonts/sans-700.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+
   /* One file per email. Swap every value in :root for the brand's own, read from its site. */
   :root {
     --ground: #f6f1e7;      /* the email's continuous ground: matches the hero photo's bottom edge */
@@ -16,8 +22,9 @@
     --card: rgba(255,255,255,.62);
     --footer: #14213d;      /* brand colour, hard top edge */
     --on-footer: #ffffff;
-    --display: Georgia, "Times New Roman", serif;   /* the site's headline font, with a web-safe fallback */
-    --body: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --display: "Brand Display", serif;  /* the site's HERO headline face (type role "headline") */
+    --heading: "Brand Sans", sans-serif; /* section headings: often NOT the hero face (role "section_heading") */
+    --body: "Brand Sans", sans-serif;    /* body copy (role "body"); buttons follow role "button" */
     --gap: 28px;            /* ONE gap between headline, line, pill and button, and between blocks */
     --radius: 999px;        /* button shape, copied from the site */
   }
@@ -39,7 +46,7 @@
   [data-flo="cta"] { display: inline-block; min-width: 260px; padding: 17px 34px; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 17px; text-decoration: none; text-align: center; }
 
   .section { padding: var(--gap) 28px; text-align: center; }
-  h2 { margin: 0 0 16px; font-family: var(--display); font-size: 34px; line-height: 1.08; color: var(--ink); }
+  h2 { margin: 0 0 16px; font-family: var(--heading); font-size: 34px; line-height: 1.08; color: var(--ink); }
   .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: left; }
   .card { padding: 20px; border-radius: 20px; background: var(--card); border: 1px solid rgba(255,255,255,.7); }
   .card b { display: block; margin-bottom: 4px; font-size: 17px; }

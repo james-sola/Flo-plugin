@@ -156,6 +156,56 @@ MEASURE = r"""
     });
     if (badges.length > 1) fail(badges.length + ' round badges (one at most)');
 
+    // Fonts: each family the email asks for must really be drawn here, not a fallback.
+    // Klaviyo images are drawn on Linux, so a family only installed on a Mac counts as missing.
+    var cv = document.createElement('canvas').getContext('2d');
+    function famOf(stack) { return (stack || '').split(',')[0].trim().replace(/^["']|["']$/g, ''); }
+    function drawnHere(fam) {
+      if (/^(serif|sans-serif|monospace|cursive|fantasy|system-ui|-apple-system|blinkmacsystemfont)$/i.test(fam)) return false;
+      var t = 'Hamburgefonstiv 0123 WMQ';
+      function w(f) { cv.font = '40px ' + f; return cv.measureText(t).width; }
+      return !(w('"' + fam + '", monospace') === w('monospace') && w('"' + fam + '", serif') === w('serif'));
+    }
+    var roleEls = [['headline', h1]];
+    Array.prototype.forEach.call(root.querySelectorAll('h2,h3'), function (h) { roleEls.push(['heading', h]); });
+    var bodyEl = Array.prototype.filter.call(root.querySelectorAll('p,li'), function (p) { return text(p).length > 30 && !inFooter(p); })[0];
+    if (bodyEl) roleEls.push(['body copy', bodyEl]);
+    if (ctas[0]) roleEls.push(['button', ctas[0]]);
+    var famSeen = {};
+    roleEls.forEach(function (pair) {
+      if (!pair[1]) return;
+      var fam = famOf(getComputedStyle(pair[1]).fontFamily);
+      if (!fam || famSeen[fam]) return;
+      famSeen[fam] = 1;
+      if (/^(helvetica( neue)?|sf pro.*|segoe ui|avenir( next)?|san francisco)$/i.test(fam)) warn('the ' + pair[0] + ' font "' + fam + '" is only on some computers: load the site\'s own font file with @font-face');
+      else if (!drawnHere(fam)) fail('the ' + pair[0] + ' font "' + fam + '" did not load, so a fallback shows: load the site\'s own font file with @font-face (research_site with design: true lists them), never a stand-in');
+    });
+
+    // Type that touches: lines inside one block, or two blocks, whose letters overlap.
+    function ink(el) {
+      var s = getComputedStyle(el), lh = parseFloat(s.lineHeight), size = parseFloat(s.fontSize);
+      if (!(lh > 0)) lh = size * 1.2;
+      cv.font = s.fontStyle + ' ' + s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily;
+      var m = cv.measureText(text(el) || 'Hg'), fa = m.fontBoundingBoxAscent || size * 0.8, fd = m.fontBoundingBoxDescent || size * 0.2;
+      var b = box(el), lines = Math.max(1, Math.round(b.h / lh));
+      var base = b.y + (lh - fa - fd) / 2 + fa;
+      return {el: el, x: b.x, w: b.w, top: base - m.actualBoundingBoxAscent, bottom: base + (lines - 1) * lh + m.actualBoundingBoxDescent, lines: lines, lh: lh, a: m.actualBoundingBoxAscent, d: m.actualBoundingBoxDescent, size: size};
+    }
+    var inks = Array.prototype.filter.call(root.querySelectorAll('h1,h2,h3,h4,p,span,a,div,li,strong,em,small'), function (el) {
+      if (inFooter(el) || !text(el)) return false;
+      for (var c = el.firstElementChild; c; c = c.nextElementSibling) if (text(c) && getComputedStyle(c).display !== 'inline') return false;
+      var b = box(el); return b.w > 0 && b.h > 0;
+    }).map(ink);
+    inks.forEach(function (k) {
+      if (k.lines > 1 && k.lh < k.a + k.d - 1) fail('the lines of "' + text(k.el).slice(0, 30) + '" overlap: line-height ' + Math.round(k.lh) + 'px for letters ' + Math.round(k.a + k.d) + 'px tall at ' + innerWidth + 'px wide (raise line-height to about ' + (Math.ceil((k.a + k.d) / k.size * 100 + 4) / 100) + ')');
+    });
+    for (var i = 0; i < inks.length; i++) for (var j = i + 1; j < inks.length; j++) {
+      var p = inks[i], q = inks[j];
+      if (p.el.contains(q.el) || q.el.contains(p.el)) continue;
+      var ox = Math.min(p.x + p.w, q.x + q.w) - Math.max(p.x, q.x), oy = Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top);
+      if (ox > 4 && oy > 1) fail('"' + text(p.el).slice(0, 24) + '" and "' + text(q.el).slice(0, 24) + '" overlap at ' + innerWidth + 'px wide: give them their own lines and enough line-height');
+    }
+
     // Footer.
     if (!footer) fail('no data-flo="footer" footer');
     else {

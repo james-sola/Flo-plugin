@@ -17,6 +17,10 @@ The person used to catch these by eye and say so. Now you do. For every email, a
 - No product or person cut off by the hero's bottom edge or sides.
 - The button is the highest-contrast thing there, against the photo behind it. Nothing near it shares its colour. Nothing from the photo runs behind it.
 
+**Type**
+- Every face is the site's own, in the same role as on the site (the screenshots from `research_site` with `design: true`): the hero face only where the site uses it, the section-heading face for H2s, the body face for copy and buttons. No stand-in font anywhere.
+- Headline lines never touch: no descender running into the next line's capitals or figures ("$", "%", digits), at both widths. A brand display face often needs more line-height than the starter's, so set it from the font, not from habit.
+
 **Photos**
 - Nobody is cropped or cut off. No ragged cutout edges. No product redrawn.
 - Where each photo ends there is no muddy fade and no gradient. One clean straight edge into the ground is right; a visible join inside the backdrop, or a flat band above the photo, is not.
