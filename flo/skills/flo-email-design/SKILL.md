@@ -62,6 +62,20 @@ Read `references/self-review.md` and do it for every email: open the screenshot 
 
 Reply in a few lines: the board link, what you built, the offer and where you found it, and anything you assumed or left open. No walkthrough of the emails; they can see them.
 
-Changes: edit the email's file, change only what was asked, and run steps 5 and 6 on that email again. A correction that is about taste (not this one email) is a standing rule: add it to `brand.md` under "House rules" and follow it from then on.
+Changes: edit the email's file, change only what was asked, and run steps 5 and 6 on that email again (and step 8 again if it was already saved to Flo). A correction that is about taste (not this one email) is a standing rule: add it to `brand.md` under "House rules" and follow it from then on.
+
+## 8. Into Klaviyo or Figma (when the person asks, or says the emails are good)
+
+1. `save_emails` with `{website}` (or `{brand}`). If it says the brand isn't in Flo yet, call `add_brand` with the website once (a few minutes; carry on calling it until it is ready), then `save_emails` again. It returns `upload_url`.
+2. Run the save script. It uploads each email's pictures and HTML to Flo's board and prints an `email_id` per email:
+
+```
+python3 <this skill's folder>/scripts/save.py flo-studio/<brand> --to "<upload_url>"
+```
+
+3. Klaviyo: `export_email` `{email_id}` for each email. It adds a template to the brand's Klaviyo and answers `preparing` while it works, so call it again until `done`. If Klaviyo isn't connected, give the person the one line the tool returns and stop. Figma: `export_email_to_figma` `{email_id}` and follow the steps it returns.
+4. Reply with one line per email: its name and where it now is.
+
+After a change to an email, run the save script again with `--only <file>` and export that email again: it becomes the next version of the same email, never a copy. Fix whatever a `NOT SAVED` line names and run the script again. The design is exported exactly as the board shows it; the footer's address and Unsubscribe lines stay live text so Klaviyo fills them.
 
 Flo never sends or schedules anything, and neither do you.
