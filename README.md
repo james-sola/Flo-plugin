@@ -18,6 +18,15 @@ Then ask for your first flow:
 
 Sign in to Flo when Claude asks. Your board opens with each email as it's made.
 
+### Codex and the ChatGPT desktop app
+
+```
+codex plugin marketplace add james-sola/flo-plugin
+codex plugin add flo@flo
+```
+
+Or install Flo from Plugins in the ChatGPT desktop app. Then ask in plain words, for example "build a welcome flow for yourbrand.com".
+
 ## Pricing
 
 £1 for your first 5 emails, then £99 a month for 15. Everything runs through Flo: no other accounts or keys. Start at [tryfloai.com](https://tryfloai.com).

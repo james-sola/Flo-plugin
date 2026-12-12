@@ -3,12 +3,7 @@
   "mcpServers": {
     "flo": {
       "type": "streamable-http",
-      "url": "https://tryfloai.com/mcp/plugin",
-      "extensions": {
-        "com.openai": {
-          "auth": { "type": "oauth", "client": { "mode": "dcr" } }
-        }
-      }
+      "url": "https://tryfloai.com/mcp/plugin"
     }
   }
 }

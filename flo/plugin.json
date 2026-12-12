@@ -1,29 +1,43 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "flo",
-  "version": "0.2.9",
-  "description": "Design on-brand marketing emails with your own AI and Flo's studio: brand kit, real photos, design checks, Klaviyo export.",
-  "author": { "name": "Flo", "url": "https://tryfloai.com" },
-  "homepage": "https://tryfloai.com/plugin",
+  "version": "0.2.10",
+  "description": "Plan and design a brand's email flows and campaigns: site, ad and competitor research, hero photos, a live preview board, self-review and Klaviyo export, all through one Flo plan.",
+  "author": {
+    "name": "Flo",
+    "url": "https://tryfloai.com"
+  },
+  "homepage": "https://tryfloai.com",
   "license": "Proprietary",
-  "keywords": ["email", "klaviyo", "ecommerce", "marketing", "design"],
+  "keywords": [
+    "email",
+    "klaviyo",
+    "ecommerce",
+    "marketing",
+    "design"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Flo",
-        "shortDescription": "On-brand emails into Klaviyo",
-        "longDescription": "Your AI writes the email. Flo makes it look incredible. Flo gives your ChatGPT, Codex or Claude each brand's kit (logo, fonts, colours, real product photos and packs), draws your design with locked components, checks it on desktop and mobile, saves it to the brand's board and exports it to Klaviyo as a template. Flo never sends or schedules anything.",
+        "shortDescription": "Design a brand's email flows and campaigns",
+        "longDescription": "You plan and write the emails; Flo makes them look like the brand's best work. The Flo skill researches the brand's site, its live Meta ads and competitors, picks real product photos, extends the hero into a full-bleed scene, builds every email in a flow or month of campaigns on a live preview board, checks each one on desktop and phone, reviews its own renders and saves them to Flo for one-click Klaviyo export. Flo never sends or schedules anything.",
         "developerName": "Flo",
         "category": "Productivity",
-        "capabilities": ["Design marketing emails", "Brand kits", "Klaviyo templates"],
-        "websiteURL": "https://tryfloai.com/plugin",
+        "capabilities": [
+          "Email flows and campaigns",
+          "Brand and ad research",
+          "Hero photos",
+          "Klaviyo templates"
+        ],
+        "websiteURL": "https://tryfloai.com",
         "supportURL": "https://tryfloai.com/support",
         "privacyPolicyURL": "https://tryfloai.com/privacy",
         "termsOfServiceURL": "https://tryfloai.com/terms",
         "defaultPrompt": [
-          "Design a Black Friday email for my best seller",
-          "Make a launch email for our new product",
-          "Turn this copy into an on-brand email"
+          "Build a welcome flow for mybrand.com",
+          "Plan and build my December campaigns for mybrand.com",
+          "Design a sale email for our best seller"
         ],
         "brandColor": "#191512",
         "logo": "./assets/flo.png",
