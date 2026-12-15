@@ -32,6 +32,9 @@ The person used to catch these by eye and say so. Now you do. For every email, a
 - Each section is a different form, and each heading says something new.
 - The phone view reads as well as the desktop view: no tiny type, no squeezed cards. Body copy in cards is 15px or more and clearly readable on its card.
 
+**Site sections**
+- Put each section next to the site's own version of it (`brand.md`, the `research_site` screenshots). A comparison, steps, benefit grid or review card the site already designs looks like the site's, not like the starter's generic form. The person spots this at once.
+
 **Truth**
 - The hook and offer are the ones in `brand.md` and `research/ads.md`.
 - Every price, claim, review and guarantee is on the brand's site.

@@ -45,6 +45,7 @@ Every one of these came from a real correction. They apply to every email. `chec
 ## Layout
 - One continuous ground from logo to footer. One equal gap between headline, line, pill and button, and between sections.
 - Three to five sections after the hero, each a different form (benefit cards, a product row, a review, how-it-works steps, a guarantee card, a comparison), building one story to the closing button.
+- When the site has its own design for a section (a comparison or "us vs them" chart, steps, a benefit grid, a timeline, a guarantee, a stats row), the email's version copies it: the same layout, colours, column treatment, icons and words, scaled to 600 and 390. The generic forms in `components.html` are only for sections the site does not have. Claims the site makes in that section still pass the truth rules: leave out a row you could not stand behind in an email (for example a health or sleep claim).
 - Reviews are in the customer's real words and copy the site's own review card: its stars, its name line, its shape. When the site's card is a widget you cannot read, use the plain card in `components.html` with the stars in the brand's colour. They sit in their own container.
 - Glass cards (soft translucent panels) where they suit the brand.
 - A discount code sits alone in its pill as "Use code: CODE". With no code, a short offer pill ("50% off + free shipping"). Terms go outside it as plain copy.

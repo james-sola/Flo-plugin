@@ -167,6 +167,11 @@ MEASURE = r"""
       function w(f) { cv.font = '40px ' + f; return cv.measureText(t).width; }
       return !(w('"' + fam + '", monospace') === w('monospace') && w('"' + fam + '", serif') === w('serif'));
     }
+    function fileLoaded(fam) {
+      var found = false;
+      if (document.fonts) document.fonts.forEach(function (f) { if (famOf(f.family).toLowerCase() === fam.toLowerCase() && f.status === 'loaded') found = true; });
+      return found;
+    }
     var roleEls = [['headline', h1]];
     Array.prototype.forEach.call(root.querySelectorAll('h2,h3'), function (h) { roleEls.push(['heading', h]); });
     var bodyEl = Array.prototype.filter.call(root.querySelectorAll('p,li'), function (p) { return text(p).length > 30 && !inFooter(p); })[0];
@@ -178,7 +183,10 @@ MEASURE = r"""
       var fam = famOf(getComputedStyle(pair[1]).fontFamily);
       if (!fam || famSeen[fam]) return;
       famSeen[fam] = 1;
-      if (/^(helvetica( neue)?|sf pro.*|segoe ui|avenir( next)?|san francisco)$/i.test(fam)) warn('the ' + pair[0] + ' font "' + fam + '" is only on some computers: load the site\'s own font file with @font-face');
+      if (/^(helvetica( neue)?|sf pro.*|segoe ui|avenir( next)?|san francisco)$/i.test(fam)) {
+        // A system font draws only with a file of its own (research_site lists Flo's for Helvetica).
+        if (!fileLoaded(fam)) warn('the ' + pair[0] + ' font "' + fam + '" is only on some computers: load the font_faces research_site gave for it with @font-face');
+      }
       else if (!drawnHere(fam)) fail('the ' + pair[0] + ' font "' + fam + '" did not load, so a fallback shows: load the site\'s own font file with @font-face (research_site with design: true lists them), never a stand-in');
     });
 
@@ -188,6 +196,20 @@ MEASURE = r"""
       if (!(lh > 0)) lh = size * 1.2;
       cv.font = s.fontStyle + ' ' + s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily;
       var m = cv.measureText(text(el) || 'Hg'), fa = m.fontBoundingBoxAscent || size * 0.8, fd = m.fontBoundingBoxDescent || size * 0.2;
+      // Where the letters really are: the text's own line boxes, never the element's box, which
+      // a grid or flex cell stretches to its row (with padding) and would push into the next row.
+      var rg = document.createRange(); rg.selectNodeContents(el);
+      var rects = Array.prototype.filter.call(rg.getClientRects(), function (r) { return r.width > 0 && r.height > 0; });
+      if (rects.length) {
+        var tops = [], x0 = Infinity, x1 = -Infinity;
+        rects.forEach(function (r) {
+          x0 = Math.min(x0, r.left); x1 = Math.max(x1, r.right);
+          if (!tops.some(function (t) { return Math.abs(t - r.top) < Math.min(size, lh) * 0.5; })) tops.push(r.top);
+        });
+        tops.sort(function (p, q) { return p - q; });
+        var first = tops[0] + scrollY + fa, last = tops[tops.length - 1] + scrollY + fa;
+        return {el: el, x: x0 + scrollX, w: x1 - x0, top: first - m.actualBoundingBoxAscent, bottom: last + m.actualBoundingBoxDescent, lines: tops.length, lh: lh, a: m.actualBoundingBoxAscent, d: m.actualBoundingBoxDescent, size: size};
+      }
       var b = box(el), lines = Math.max(1, Math.round(b.h / lh));
       var base = b.y + (lh - fa - fd) / 2 + fa;
       return {el: el, x: b.x, w: b.w, top: base - m.actualBoundingBoxAscent, bottom: base + (lines - 1) * lh + m.actualBoundingBoxDescent, lines: lines, lh: lh, a: m.actualBoundingBoxAscent, d: m.actualBoundingBoxDescent, size: size};

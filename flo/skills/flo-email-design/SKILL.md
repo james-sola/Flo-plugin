@@ -15,7 +15,7 @@ Work fast: the bar is five emails on the board in about eight minutes. Start eve
 
 Everything for a brand lives in `flo-studio/<brand>/` under the current folder: `brand.md`, `research/`, `assets/` (the photo library), `emails/`, `shots/`, `plan.md`.
 
-The tools take: `research_site` `{url}`; `meta_ads` `{website}` (best), or `{advertiser}` (a brand name) or `{page_url}` (its Facebook page); `extend_hero` `{image_url, side, scene}`; `add_photo` `{url}` or `{data_base64}`, which returns a link for a local file.
+The tools take: `research_site` `{url, country}` (country = the brand's home market, e.g. "GB"); `meta_ads` `{website}` (best), or `{advertiser}` (a brand name) or `{page_url}` (its Facebook page); `extend_hero` `{image_url, side, scene}`; `add_photo` `{url}` or `{data_base64}`, which returns a link for a local file.
 
 Before any research, start the board in the background and give the person its link, so they watch emails appear:
 
