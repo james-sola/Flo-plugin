@@ -13,7 +13,8 @@ The person used to catch these by eye and say so. Now you do. For every email, a
 - Striking in one second: a real photo, the promise or offer huge, the button obvious.
 - The type sits on the photo's own backdrop. You cannot see where the photo was extended.
 - The logo is the same colour as the headline, centred, and readable.
-- No type or button over a face, a product or busy detail, at either width. The checker cannot see this: you must.
+- No type or button over a face, a product or busy detail, at either width. The checker fails a face or hand only when the hero carries `data-flo-subjects`; products and busy detail are yours to see.
+- No ghost or smudge anywhere in a hero: look at the join, the top corners and around the button. A faint half see-through copy of an edge or limb is a failed extension.
 - No product or person cut off by the hero's bottom edge or sides.
 - The button is the highest-contrast thing there, against the photo behind it. Nothing near it shares its colour. Nothing from the photo runs behind it.
 

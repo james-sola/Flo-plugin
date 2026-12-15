@@ -16,6 +16,7 @@ The emails mark their parts so the checks are exact:
   data-flo="cta"        every main button
   data-flo="footer"     the footer
   data-flo="badge"      a round badge
+  data-flo-subjects     on the element showing an extended hero: extend_hero's subjects_attribute
 """
 import json
 import os
@@ -204,6 +205,72 @@ MEASURE = r"""
       if (p.el.contains(q.el) || q.el.contains(p.el)) continue;
       var ox = Math.min(p.x + p.w, q.x + q.w) - Math.max(p.x, q.x), oy = Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top);
       if (ox > 4 && oy > 1) fail('"' + text(p.el).slice(0, 24) + '" and "' + text(q.el).slice(0, 24) + '" overlap at ' + innerWidth + 'px wide: give them their own lines and enough line-height');
+    }
+
+    // Faces and hands: extend_hero's data-flo-subjects boxes, mapped through the element's own
+    // background or object-fit at this width. Nothing may sit over a face or hand, and type ends
+    // at least 40px above one.
+    function placed(el, W, H) {
+      var b = box(el), s = getComputedStyle(el), rw, rh, px, py;
+      function len(v, whole, auto) { if (!v || v === 'auto') return auto; return /%$/.test(v) ? whole * parseFloat(v) / 100 : parseFloat(v); }
+      if (el.tagName === 'IMG') {
+        var fit = s.objectFit, k = fit === 'cover' ? Math.max(b.w / W, b.h / H) : fit === 'contain' || fit === 'scale-down' ? Math.min(b.w / W, b.h / H) : 0;
+        if (fit === 'none') k = 1;
+        rw = k ? W * k : b.w; rh = k ? H * k : b.h;
+        var op = s.objectPosition.split(' ');
+        px = /%$/.test(op[0]) ? (b.w - rw) * parseFloat(op[0]) / 100 : parseFloat(op[0]) || 0;
+        py = /%$/.test(op[1] || '50%') ? (b.h - rh) * parseFloat(op[1] || '50') / 100 : parseFloat(op[1]) || 0;
+        return {x: b.x + px, y: b.y + py, w: rw, h: rh, clip: b};
+      }
+      var size = s.backgroundSize.split(',')[0].trim();
+      if (size === 'cover' || size === 'contain') { var k2 = size === 'cover' ? Math.max(b.w / W, b.h / H) : Math.min(b.w / W, b.h / H); rw = W * k2; rh = H * k2; }
+      else {
+        var t = size.split(/\s+/);
+        rw = len(t[0], b.w, null); rh = len(t[1] || 'auto', b.h, null);
+        if (rw === null && rh === null) { rw = W; rh = H; } else if (rw === null) rw = rh * W / H; else if (rh === null) rh = rw * H / W;
+      }
+      function pos(v, room) { v = (v || '0%').split(',')[0].trim(); return /%$/.test(v) ? room * parseFloat(v) / 100 : parseFloat(v) || 0; }
+      return {x: b.x + pos(s.backgroundPositionX, b.w - rw), y: b.y + pos(s.backgroundPositionY, b.h - rh), w: rw, h: rh, clip: b};
+    }
+    var marks = [];
+    Array.prototype.forEach.call(root.querySelectorAll('[data-flo-subjects]'), function (el) {
+      var parts = (el.getAttribute('data-flo-subjects') || '').trim().split(/\s+/), dim = /^(\d+)x(\d+)$/.exec(parts[0] || '');
+      if (!dim) { if (parts[0] !== 'none') warn('data-flo-subjects should start with the image size, like 1024x2304 (copy it from extend_hero)'); return; }
+      var at = placed(el, +dim[1], +dim[2]);
+      parts.slice(1).forEach(function (p) {
+        var m = /^(face|hand|person):([\d.]+),([\d.]+),([\d.]+),([\d.]+)$/.exec(p); if (!m) return;
+        var x0 = Math.max(at.x + at.w * m[2], at.clip.x), y0 = Math.max(at.y + at.h * m[3], at.clip.y);
+        var x1 = Math.min(at.x + at.w * m[4], at.clip.x + at.clip.w), y1 = Math.min(at.y + at.h * m[5], at.clip.y + at.clip.h);
+        if (x1 - x0 > 2 && y1 - y0 > 2) marks.push({kind: m[1], x0: x0, y0: y0, x1: x1, y1: y1, el: el});
+      });
+    });
+    if (hero && !marks.length && !hero.querySelector('[data-flo-subjects]') && !hero.hasAttribute('data-flo-subjects')) warn('the hero has no data-flo-subjects: put extend_hero\'s subjects_attribute on the element that shows the hero photo (data-flo-subjects="none" for a photo with no people)');
+    if (marks.length) {
+      var covers = [];
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      for (var tn = walker.nextNode(); tn; tn = walker.nextNode()) {
+        if (!tn.nodeValue.trim() || inFooter(tn.parentElement)) continue;
+        var rg = document.createRange(); rg.selectNodeContents(tn);
+        Array.prototype.forEach.call(rg.getClientRects(), function (r) { if (r.width && r.height) covers.push({what: '"' + tn.nodeValue.trim().slice(0, 30) + '"', x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height, text: true, el: tn.parentElement}); });
+      }
+      Array.prototype.forEach.call(root.querySelectorAll('[data-flo="cta"],[data-flo="logo"],[data-flo="badge"],*'), function (el) {
+        if (inFooter(el)) return;
+        var s = getComputedStyle(el), c = rgb(s.backgroundColor), panel = s.backdropFilter && s.backdropFilter !== 'none' || c && c.a > 0.05 && c.a < 0.95;
+        var named = el.getAttribute('data-flo'); if (!panel && !/^(cta|logo|badge)$/.test(named || '')) return;
+        var b = box(el); if (b.w && b.h && b.w < innerWidth * 0.98) covers.push({what: named ? 'the ' + named : 'a see-through panel', x: b.x, y: b.y, w: b.w, h: b.h, el: el});
+      });
+      var said = {};
+      marks.forEach(function (f) {
+        covers.forEach(function (o) {
+          if (o.el === f.el) return;
+          var head = f.kind !== 'person', gap = head && o.text ? 40 : head ? 8 : 0;
+          var ox = Math.min(o.x + o.w, f.x1 + (head ? 8 : 0)) - Math.max(o.x, f.x0 - (head ? 8 : 0)), oy = Math.min(o.y + o.h, f.y1) - Math.max(o.y, f.y0 - gap);
+          if (ox <= 1 || oy <= 1) return;
+          var key = f.kind + o.what; if (said[key]) return; said[key] = 1;
+          if (head) fail(o.what + ' sits over a ' + f.kind + ' in the photo at ' + innerWidth + 'px wide' + (o.text ? ' (type must end at least 40px above it)' : '') + ': move it, or show the photo lower');
+          else if (o.text) warn(o.what + ' sits over the person in the photo at ' + innerWidth + 'px wide: keep type on the open backdrop');
+        });
+      });
     }
 
     // Footer.
