@@ -161,10 +161,15 @@ MEASURE = r"""
     // Klaviyo images are drawn on Linux, so a family only installed on a Mac counts as missing.
     var cv = document.createElement('canvas').getContext('2d');
     function famOf(stack) { return (stack || '').split(',')[0].trim().replace(/^["']|["']$/g, ''); }
-    function drawnHere(fam) {
+    function drawnHere(fam, el) {
       if (/^(serif|sans-serif|monospace|cursive|fantasy|system-ui|-apple-system|blinkmacsystemfont)$/i.test(fam)) return false;
+      // A face file of this family that loaded is drawn: a page loads only the weights it uses,
+      // so measuring at another weight would wrongly find a fallback (Grind's Baristica, 12-17).
+      if (fileLoaded(fam)) return true;
       var t = 'Hamburgefonstiv 0123 WMQ';
-      function w(f) { cv.font = '40px ' + f; return cv.measureText(t).width; }
+      var cs = el ? getComputedStyle(el) : null;
+      var lead = cs ? cs.fontStyle + ' ' + cs.fontWeight + ' ' : '';
+      function w(f) { cv.font = lead + '40px ' + f; return cv.measureText(t).width; }
       return !(w('"' + fam + '", monospace') === w('monospace') && w('"' + fam + '", serif') === w('serif'));
     }
     function fileLoaded(fam) {
@@ -187,7 +192,7 @@ MEASURE = r"""
         // A system font draws only with a file of its own (research_site lists Flo's for Helvetica).
         if (!fileLoaded(fam)) warn('the ' + pair[0] + ' font "' + fam + '" is only on some computers: load the font_faces research_site gave for it with @font-face');
       }
-      else if (!drawnHere(fam)) fail('the ' + pair[0] + ' font "' + fam + '" did not load, so a fallback shows: load the site\'s own font file with @font-face (research_site with design: true lists them), never a stand-in');
+      else if (!drawnHere(fam, pair[1])) fail('the ' + pair[0] + ' font "' + fam + '" did not load, so a fallback shows: load the site\'s own font file with @font-face (research_site with design: true lists them), never a stand-in');
     });
 
     // Type that touches: lines inside one block, or two blocks, whose letters overlap.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "flo",
-  "version": "0.2.14",
+  "version": "0.2.15",
   "description": "Plan and design a brand's email flows and campaigns: site, ad and competitor research, hero photos, a live preview board, self-review and Klaviyo export, all through one Flo plan.",
   "author": {
     "name": "Flo",
