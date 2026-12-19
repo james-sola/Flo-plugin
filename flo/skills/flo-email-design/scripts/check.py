@@ -137,6 +137,26 @@ MEASURE = r"""
       if (off.length && insets[most] >= 2) warn(off.length + ' card' + (off.length > 1 ? 's do' : ' does') + ' not line up with the others (first: "' + text(off[0]).slice(0, 30) + '"): every card ends on the same right edge, ' + most + 'px in at ' + innerWidth + 'px wide');
     }
 
+    // A widow: a heading whose last line is one short word.
+    Array.prototype.forEach.call(root.querySelectorAll('h1,h2'), function (h) {
+      if (inFooter(h) || !text(h)) return;
+      var rg = document.createRange(); rg.selectNodeContents(h);
+      var lines = [];
+      Array.prototype.forEach.call(rg.getClientRects(), function (r) {
+        if (r.width < 2 || r.height < 2) return;
+        var l = lines.filter(function (x) { return Math.abs(x.top - r.top) < r.height * 0.5; })[0];
+        if (l) { l.left = Math.min(l.left, r.left); l.right = Math.max(l.right, r.right); } else lines.push({top: r.top, left: r.left, right: r.right});
+      });
+      if (lines.length < 2) return;
+      lines.sort(function (p, q) { return p.top - q.top; });
+      var widest = Math.max.apply(null, lines.map(function (l) { return l.right - l.left; })), last = lines[lines.length - 1];
+      var words = text(h).split(' '), lastWord = words[words.length - 1] || '';
+      if (last.right - last.left < widest * 0.34 && lastWord.length <= 10) {
+        var m = 'widow in "' + text(h).slice(0, 40) + '": the last line is one short word ("' + lastWord + '"). Balance the lines (text-wrap: balance, or break them by hand)';
+        if (h === h1) fail(m); else warn(m);
+      }
+    });
+
     // Hero: a full-width photo behind the opening.
     if (!hero) fail('no data-flo="hero" opening');
     else {
@@ -590,6 +610,9 @@ LOOK (open every email's slices and judge these by eye; fix what fails, at most 
 10 Welcome email 1: the hero shows the core offer AND the product range.
 11 Every claim, price, review, stat and guarantee is on the brand's site or in its ads.
 12 Reviews look like the site's own review cards; buttons and colours follow the site.
+13 The ground is one of the brand's own colours, never a colour picked from the photo, and the
+   hero runs into the first section with no visible join.
+14 Press shows real publication logos, centred. No heading ends on a one-word line.
 """)
     return 1 if fails else 0
 

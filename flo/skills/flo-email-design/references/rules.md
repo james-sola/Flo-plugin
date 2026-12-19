@@ -21,6 +21,7 @@ Every one of these came from a real correction. They apply to every email. `chec
 ## Type
 - The brand's real fonts only, loaded from the site's own files with `@font-face` (`research_site` with `design: true` lists them). Never a stand-in (Inter, Georgia, Helvetica or a "close" Google font).
 - Each face in the role the site gives it: the hero face only for the H1 when that is how the site uses it, the section-heading face for H2s, the body face for copy and buttons, with the site's weights, case and letter spacing.
+- No widows: a heading never ends on a line with one short word. Put `text-wrap: balance` on every heading and break the headline's lines by hand so each is a whole phrase; the check fails a widow.
 - Headline lines never touch. Set line-height from the font's real letters (figures, "$" and descenders included) at both widths; the check fails overlapping lines.
 
 ## Buttons
@@ -33,8 +34,9 @@ Every one of these came from a real correction. They apply to every email. `chec
 
 ## Hero and photos
 - Seamless hero: the type sits on the photo's own extended backdrop, never on a separate band above the photo. See `hero.md`.
+- The hero runs into the next section with no visible join: the first section starts on the same colour the photo ends on, with no band, line or change of shade between them.
 - No abrupt transition where a photo ends: it ends on a clean edge into a ground of the same colour, or carries on as the ground. No gradient over the hero, no fade to hide a seam, no gradient into the footer.
-- Type never sits over a face, a product or a busy part of a photo.
+- Type never sits over a face, a product or a busy part of a photo, and it reads at a glance on a phone: the headline, the line under it and the logo sit on a calm, even part of the backdrop, dark type on a light area or white type on a dark one. If you have to squint, move the type, extend the backdrop or choose another photo. Never fix it with a gradient, a shadow or a tint over the photo.
 - The hero photo shows the product, or a person with it. An ingredient or texture on its own is a section photo, never a hero.
 - Real brand photos and logos only. Never redraw a product, a pack or a logo. Products at real scale.
 - No person or product cropped or cut off, in any photo. Faces whole, packs whole.
@@ -43,6 +45,7 @@ Every one of these came from a real correction. They apply to every email. `chec
 - Every photo in an email shares the hero's light and colour.
 
 ## Layout
+- Ground colours come from the brand's own palette: the colours the site uses for its backgrounds, as `research_site` lists them. Never a colour sampled from a photo (no brown or beige ground because the photo is warm). Choose a hero photo whose backdrop already is a brand colour, or extend it into one.
 - One continuous ground from logo to footer. One equal gap between headline, line, pill and button, and between sections.
 - Flowing and cohesive: the whole email reads as one piece. One ground colour carries from the hero to the footer; a section that needs contrast is an inset rounded panel on that ground, never a new full-width band. The same card style, corner radius and gap all the way down.
 - Everything lines up. Every card, panel and row sits on the same left and right edges at each width, a column of cards shares one width, and numbers, icons and text inside rows share their edges and centres. A card that ends short of the cards above or below it is a mistake.
@@ -51,6 +54,8 @@ Every one of these came from a real correction. They apply to every email. `chec
 - An offer section holds its own button: the saving, the product and the button together in the same card or section, the button straight under the product. Badges and guarantees come after the button.
 - Three to five sections after the hero, each a different form (benefit cards, a product row, a review, how-it-works steps, a guarantee card, a comparison), building one story to the closing button.
 - When the site has its own design for a section (a comparison or "us vs them" chart, steps, a benefit grid, a timeline, a guarantee, a stats row), the email's version copies it: the same layout, colours, column treatment, icons and words, scaled to 600 and 390. The generic forms in `components.html` are only for sections the site does not have. Claims the site makes in that section still pass the truth rules: leave out a row you could not stand behind in an email (for example a health or sleep claim).
+- Press is shown with the publications' real logos, as the site shows them, in one centred row or one logo above each quote, all in one colour. Never a publication's name typed out as a label. If the site has no press logos you can use, leave the press section out.
+- Centred by default: headings, press, guarantees, short lists and their icons are centred on a phone. Left-aligned text only inside a long review or a step-by-step list.
 - Reviews are in the customer's real words and copy the site's own review card: its stars, its name line, its shape. When the site's card is a widget you cannot read, use the plain card in `components.html` with the stars in the brand's colour. They sit in their own container.
 - Glass cards (soft translucent panels) where they suit the brand.
 - A discount code sits alone in its pill as "Use code: CODE". With no code, a short offer pill ("50% off + free shipping"). Terms go outside it as plain copy.

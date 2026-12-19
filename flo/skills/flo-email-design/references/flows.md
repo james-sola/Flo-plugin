@@ -2,6 +2,16 @@
 
 One job per email. Each email moves one force: it raises the dream outcome, proves it is likely, shortens the wait, or lowers the effort and risk. Fill every email from `brand.md` (promise, pains, mechanism, proof, objections, offer, guarantee) and `research/ads.md` (hooks). Every email carries the button above the fold and again at the end, to the site's main action.
 
+## Rules for every flow (James's playbook)
+1. **Buyers leave.** Anyone who orders drops out before the next send. Say who leaves in the flow's segmentation line.
+2. **Offers fit the person.** First-order codes go only to people who have never bought. Past customers never get a first-order offer. Only real, live offers are printed.
+3. **No discount in email 1 of any abandonment flow.** Intent is highest there; a code teaches people to abandon.
+4. **Subject line and hero carry the email.** Each gets a benefit- or pain-led subject, preview text and hero headline.
+5. **Proof stack:** when they will feel or see the result, what goes in and how it is tested, reviews with names, and the money-back guarantee if the brand has one.
+6. **Subscribe and save is the default second step** for one-time buyers when the brand sells subscriptions. Subscribers are left out of one-time flows.
+7. **The shopper's own products, never a named product.** Browse and cart emails are about the one product the person looked at or added; checkout is about every item in their order; post-purchase and winback are about what they ordered and the bestsellers. That product block is filled in live by Klaviyo for each person. Emails built here cannot carry that live block yet, so never bake one pack shot in and call it "your cart" or "your order": build the email around the brand's promise and proof, send the button back to the cart or checkout, and say in the flow's brief, in one plain line, that the live product block is still to be added in Klaviyo.
+8. **One look per flow.** Email 1 sets the look and every other email follows it. Everything lands in Klaviyo as a Draft; a person switches it on.
+
 All flows for a brand sit on one board, each as its own `flow` in the email's first-line comment, and no photo repeats across any of them.
 
 ## First, the funnel
@@ -10,35 +20,47 @@ Look at how the site sells before choosing flows:
 - **Quiz funnel** (the site's main button is a quiz): the welcome flow's job is to get the quiz finished; quiz takers get the quiz flow instead.
 - **Subscription or trial:** the risk-reversal and "how it fits your routine" emails matter most; post-purchase is about the second order.
 
-## Welcome (5 emails: 0h, day 1, day 2, day 4, day 6; buyers leave the flow)
+## Welcome (5 emails: straight away, day 1, day 3, day 5, day 7; for people who have never ordered; buyers leave)
 1. **Dream outcome and offer.** Feels like the homepage hero: the site's promise as the headline, the ad's hook as the line under it, a striking lifestyle photo, three or four benefit cards, the offer pill. The hero shows the core offer and the product range.
 2. **Mechanism.** How and why it works: the ingredients, science or method, a product shot, three how-it-works points.
 3. **Proof.** Real reviews in customers' words, the rating and count, an expert, press or founder line.
 4. **The top objection,** answered head-on, with the question itself as the headline.
-5. **Risk reversal.** The offer as the huge headline (sale rules), the guarantee card, a product row. "Risk-free", not "last chance", unless the offer really ends.
+5. **Risk reversal and the offer again.** The offer as the huge headline (sale rules), the guarantee card, the bestseller or starter bundle, subscribe and save. "Risk-free", not "last chance", unless the offer really ends.
+
+The welcome code is front and centre in email 1 and a quiet reminder in emails 2 to 4. With no welcome offer, email 1 leads with the bestseller and email 5 is the starter bundle or risk-free trial.
 
 ## Quiz (7 emails: 30 minutes after the quiz, then days 1 to 5 and day 7; buyers leave)
 Written to the person's quiz result. 1 their result and the product it points to; 2 why that product fits their answer (mechanism); 3 people like them (proof matched to the result); 4 their likely objection; 5 how it fits their day; 6 the offer and guarantee; 7 a plain last note from the founder. Non-buyers then get lead campaigns.
 
-## Cart abandonment (3 emails: 1h, day 1, day 3)
-1. **Still yours.** The product they chose, as the hero, with the one benefit that matters most. No discount.
-2. **The doubt.** The most common reason people hesitate on this product, answered with proof (a review that names that doubt).
-3. **Risk reversal.** The guarantee and shipping promise; the live offer if one is running. Never invent urgency.
+## Abandoned checkout (3 emails: 1 hour, day 1, day 2; starts on Started Checkout; anyone; leaves on order)
+They were closest, so short and direct.
+1. **Your order is saved.** Their order, the way back to checkout, and reassurance: delivery time, guarantee, secure checkout. No offer.
+2. **Proof and the main doubt.** Reviews, when they will see the result, the guarantee. No offer.
+3. **Finish it.** People who have never bought get the welcome code; past customers get a plain reminder with subscribe and save.
 
-## Checkout abandonment (3 emails: 30 minutes, 12h, day 2)
-They were closer, so shorter and more direct than cart.
-1. **Pick up where you left off.** Their order, one line of reassurance (secure checkout, delivery time from the site).
-2. **What you get.** Everything in the order laid out clearly, with the guarantee.
-3. **Any question?** The top checkout objection (shipping, returns, subscription terms) answered from the FAQ.
+## Abandoned cart (3 emails: 4 hours, day 1, day 2; starts on Added to Cart; anyone; leaves on checkout or order)
+1. **Still yours.** The product they added, its main benefit, the button back to the cart. No offer.
+2. **The doubt.** Reviews for that kind of product, when they will see the result, the guarantee. No offer.
+3. **Come back.** People who have never bought get the welcome code; past customers get the bestsellers that pair with it. Never invent urgency.
 
-## Post-purchase, first order (4 emails: order day, delivery day, day 7, day 21)
-The job is the second order, earned by the first one going well.
-1. **Welcome in.** What happens next and how to get the best from it from day one. No sell.
-2. **How to use it,** step by step, in the site's own guidance.
-3. **What to expect and when,** with reviews that describe the first weeks.
-4. **The next order.** Reorder, subscribe or the natural second product, with the reason in the customer's terms.
+## Browse abandonment (2 light emails: 2 hours, day 1; starts on Viewed Product; nobody who had this flow in the last 30 days; leaves on cart, checkout or order)
+1. **The one you looked at.** The problem it solves and one review. No offer.
+2. **Not sure which one?** Bestsellers and the guarantee, for people still comparing. No offer.
 
-## Post-purchase, repeat customers (3 emails: order day, day 10, day 25)
-1. **Thank you,** as a regular: a short note, not a how-to.
-2. **Something else to buy:** the product that pairs with what they keep ordering, and why.
-3. **Bring someone / lock it in:** the referral or subscription offer the site actually has. Skip this email if the site has neither.
+## Post-purchase, first order (5 emails: 1 hour, day 3, day 10, day 18, day 25; one-time buyers, subscribers get their own welcome)
+The job is a habit and a second order by day 25.
+1. **Thank you,** and what happens next, as a plain note from the founder. No sell.
+2. **How to use it:** how much, when, what to pair it with, how long until results, in the site's own guidance.
+3. **How are you finding it?** The review ask, after a week of use; the brand's review reward if it has one.
+4. **The one that pairs with yours.** The natural second product, with subscribe and save.
+5. **Running low?** Restock before the pack runs out, with subscribe and save. Skip anyone who has reordered. Timing follows the pack: a 60-day pack restocks at day 55.
+
+## Post-purchase, returning customers (3 emails: 1 hour, day 7, day 25)
+1. **Good to have you back:** short and warm, not a how-to.
+2. **Something else:** the product that pairs with what they keep ordering, or what is new.
+3. **Time to restock?** With the move to subscribe and save. Skip this email if the site has no subscription.
+
+## Winback (3 emails: day 45, day 52, day 59 after the last order, or the brand's real reorder cycle plus 15 days; one-time buyers who did not reorder; subscribers left out; leaves on order)
+1. **Did you run out?** A check-in on their routine: what they lose when they stop, what is new. No offer.
+2. **What you've missed.** Reviews, new products, bestsellers. No offer.
+3. **Come back.** The brand's real winback offer if it has one, and a way to hear less.
