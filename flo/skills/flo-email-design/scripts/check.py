@@ -106,6 +106,37 @@ MEASURE = r"""
       if (hero && !hero.contains(h1)) fail('the headline is not inside the hero');
     }
 
+    // An eyebrow above a section heading: a short small label or pill right over a centred H2.
+    Array.prototype.forEach.call(root.querySelectorAll('h2'), function (h) {
+      if (inFooter(h) || getComputedStyle(h).textAlign !== 'center') return;
+      var hb2 = box(h), hsize = parseFloat(getComputedStyle(h).fontSize); if (!hb2.h) return;
+      Array.prototype.forEach.call(root.querySelectorAll('p,span,div,small,strong,em,a'), function (el) {
+        if (el.children.length || h.contains(el) || el.closest('[data-flo="cta"]')) return;
+        var t = text(el); if (!t || t.length > 40 || !/[A-Za-z]{3}/.test(t)) return;
+        var b = box(el); if (!b.h) return;
+        var gap = hb2.y - (b.y + b.h);
+        if (gap < -2 || gap > 40 || Math.abs(b.x + b.w / 2 - (hb2.x + hb2.w / 2)) > 24) return;
+        var size = parseFloat(getComputedStyle(el).fontSize);
+        if (size > 16 || size >= hsize * 0.6) return;
+        fail('eyebrow above the heading "' + text(h).slice(0, 30) + '": "' + t + '". Take the label out: the heading opens the section on its own');
+      });
+    });
+
+    // Cards that do not line up: wide rounded panels end on the same right edge.
+    var panels = Array.prototype.filter.call(root.querySelectorAll('div,section,td,li,article,a'), function (el) {
+      if (inFooter(el) || hero && hero.contains(el) || el.closest('[data-flo="cta"]')) return false;
+      var b = box(el), s = getComputedStyle(el), r = parseFloat(s.borderTopLeftRadius) || 0;
+      return r >= 8 && b.w >= innerWidth * 0.6 && b.w < innerWidth - 1 && b.h >= 60 && (solid(el) || parseFloat(s.borderTopWidth) > 0);
+    });
+    panels = panels.filter(function (el) { return !panels.some(function (o) { return o !== el && o.contains(el); }); });
+    if (panels.length >= 3) {
+      var insets = {}, most = null;
+      panels.forEach(function (el) { var b = box(el), k = Math.round(innerWidth - (b.x + b.w)); insets[k] = (insets[k] || 0) + 1; });
+      Object.keys(insets).forEach(function (k) { if (most === null || insets[k] > insets[most]) most = k; });
+      var off = panels.filter(function (el) { var b = box(el), d = Math.abs(Math.round(innerWidth - (b.x + b.w)) - most); return d >= 3 && d <= 96; });
+      if (off.length && insets[most] >= 2) warn(off.length + ' card' + (off.length > 1 ? 's do' : ' does') + ' not line up with the others (first: "' + text(off[0]).slice(0, 30) + '"): every card ends on the same right edge, ' + most + 'px in at ' + innerWidth + 'px wide');
+    }
+
     // Hero: a full-width photo behind the opening.
     if (!hero) fail('no data-flo="hero" opening');
     else {

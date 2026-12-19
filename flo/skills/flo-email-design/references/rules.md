@@ -6,7 +6,7 @@ Every one of these came from a real correction. They apply to every email. `chec
 - Logo centred at the top, then the headline, one supporting line, and the button: all visible on a phone without scrolling.
 - A striking real photograph, full bleed, behind all of it. Header text and button centred.
 - The header logo is the same colour as the headline. Navy headline, navy logo. White headline, white logo. Recolour the wordmark through its alpha channel; never leave a dark logo on a dark photo.
-- No eyebrow: no small upper-case or letter-spaced line above the headline. No "Day 2 of 5".
+- No eyebrow, anywhere: no small label, pill or kicker above the headline or above any section heading, in any case or style. The heading opens its section on its own. No "Day 2 of 5".
 - At most one round badge (a circular sticker such as "100-day guarantee") in an email, and only for a second fact the headline does not already say. At most one ticker.
 
 ## Words
@@ -44,6 +44,11 @@ Every one of these came from a real correction. They apply to every email. `chec
 
 ## Layout
 - One continuous ground from logo to footer. One equal gap between headline, line, pill and button, and between sections.
+- Flowing and cohesive: the whole email reads as one piece. One ground colour carries from the hero to the footer; a section that needs contrast is an inset rounded panel on that ground, never a new full-width band. The same card style, corner radius and gap all the way down.
+- Everything lines up. Every card, panel and row sits on the same left and right edges at each width, a column of cards shares one width, and numbers, icons and text inside rows share their edges and centres. A card that ends short of the cards above or below it is a mistake.
+- Phone first: lay out and judge the 390 render before the 600 one. Type, cards, icons and products are sized to read easily there.
+- Products are shown big: a pack shot fills most of the width of its card or section on a phone. Never a small picture floating in an empty card.
+- An offer section holds its own button: the saving, the product and the button together in the same card or section, the button straight under the product. Badges and guarantees come after the button.
 - Three to five sections after the hero, each a different form (benefit cards, a product row, a review, how-it-works steps, a guarantee card, a comparison), building one story to the closing button.
 - When the site has its own design for a section (a comparison or "us vs them" chart, steps, a benefit grid, a timeline, a guarantee, a stats row), the email's version copies it: the same layout, colours, column treatment, icons and words, scaled to 600 and 390. The generic forms in `components.html` are only for sections the site does not have. Claims the site makes in that section still pass the truth rules: leave out a row you could not stand behind in an email (for example a health or sleep claim).
 - Reviews are in the customer's real words and copy the site's own review card: its stars, its name line, its shape. When the site's card is a widget you cannot read, use the plain card in `components.html` with the stars in the brand's colour. They sit in their own container.
