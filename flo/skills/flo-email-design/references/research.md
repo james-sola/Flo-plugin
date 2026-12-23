@@ -7,6 +7,7 @@ Read the homepage, the best-selling product's page, the reviews page, and the FA
 
 - **Promise:** the homepage hero's headline and sub line, word for word.
 - **Pains and dream outcomes:** in the customers' own words, from reviews.
+- **Voice:** three or four of the brand's own headlines and lines, word for word, and what they share: length, rhythm, humour, what it never says.
 - **Mechanism:** how and why it works (ingredients, science, method), as the site puts it.
 - **Proof:** rating and review count, three to six real review quotes with names, press, experts, numbers the site states.
 - **Objections:** the FAQ's questions and the site's own answers. When the FAQ is only about orders and shipping, take the top objection from the product page, the reviews (what people say they doubted) or the site's quiz.
@@ -33,6 +34,16 @@ The email's hook and offer must match the ads (message match). If the brand's ow
 
 ## Competitors (`meta_ads`, with `website`, or `advertiser` for a name)
 Pick two direct competitors (the person may name them; otherwise the brands the site compares itself to, or the best known in the niche). Scan their ads and add a short section to `research/ads.md`: the angles and offers working in the niche, and what this brand says that they do not. Competitors are for angles and gaps only. Never use their offer, claims or creative. Start these scans at the same moment as the brand's own, not after it. If a scan says it didn't finish, carry on without it and say so in `research/ads.md`: do not retry, each scan counts against the month's fair use. One competitor is enough.
+
+## Positioning and the deep job (`research/positioning.md`)
+Once the site, reviews and ads are read, work out why someone really buys, beyond the product moment. Write it short, each line with its source:
+
+- **Edge:** one line on what this brand says that its competitors do not ("they all sell focus; this brand sells great coffee").
+- **The deep job:** who the customer is trying to be, the identity under the purchase, in their own words where they say it ("I want to be a high performer at work", not "I want a coffee at 3:30"). Take it from reviews, the site's customer stories and the hooks of the ads that run longest.
+- **Deep fears and anxieties:** what they worry happens if nothing changes ("everyone's ahead of me", "I'm always on"), from what reviews and stories admit. Mark any line you inferred rather than read.
+- **Where the product fits:** the real, everyday moment the product plays in that job, worded only as the site words it. The deep job sets the angle; it never adds a claim the site does not make (no new health, focus or results promises).
+
+Lead angles start from the deep job and fears, then land on the product's honest moment and the hero offer. When reviews and stories are too thin to see a deep job, say so in the file and use the pains and dream outcomes instead. Never invent a quote.
 
 ## The photo library (`assets/` and `assets/library.md`)
 Download the brand's own photos from the image links `research_site` returned, and any still-image ad from `meta_ads` that is a clean photo (skip video stills and anything with text burned in: they are never placed). Look at every one before keeping it. A picture the site builds from layers (an app screen whose readings, gauge or line are separate images placed over a blank phone, a pack with a badge laid on top) is never taken from its base file, which shows an empty frame: `research_site` with `design: true` lists these as `composed_images`, the picture as the site shows it, so use that `image_url`. Without one, view the base file first and skip it if it looks empty. Sort into folders:

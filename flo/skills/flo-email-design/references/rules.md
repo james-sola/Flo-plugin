@@ -10,6 +10,11 @@ Every one of these came from a real correction. They apply to every email. `chec
 - At most one round badge (a circular sticker such as "100-day guarantee") in an email, and only for a second fact the headline does not already say. At most one ticker.
 
 ## Words
+- Settle four things before you write a word, from the homepage, the product page and the FAQ or story page: the **voice** (three or four of the brand's own lines, word for word, and what they share: length, humour, what it never says), the **reader** (who they are, the moment they are in, what makes them hesitate), the **edge** (the one thing only this brand can say) and the **deep job** from the research. The kit gives you colours and type, not these.
+- A theme someone gives you (a season, a mood, an occasion) is the setting, never the message. The message is why this product, for this reader, in that setting.
+- Every heading gives the reader something: a benefit they would pay for, a fact that proves it, or a doubt answered. Put a rival's name on it: if it is still just as true, it is too generic, so rebuild it on the edge, a real detail or the reader's own words.
+- Never settle for a line that only sets a mood, or a neat rhyme or pair of opposites that says nothing about the product. Wordplay is welcome when it carries the benefit and the brand talks that way.
+- Write in the brand's voice: each heading should sit next to the brand's own lines without standing out. A real benefit never means a new claim: promise only what the site promises.
 - Benefit headline in short giant lines. No price in the headline (sale emails are the exception, below).
 - Lead with the same pain or dream outcome the brand's site hero and live ads lead with, in the customers' own words.
 - No em dashes or en dashes anywhere, including the subject and preview.
@@ -19,7 +24,7 @@ Every one of these came from a real correction. They apply to every email. `chec
 - Never invent a product, price, offer, code, review, star rating, statistic, ranking or guarantee. If the site does not say it, the email does not say it.
 
 ## Type
-- The brand's real fonts only, loaded from the site's own files with `@font-face` (`research_site` with `design: true` lists them). Never a stand-in (Inter, Georgia, Helvetica or a "close" Google font).
+- The brand's real fonts only, loaded from the site's own files with `@font-face` (`research_site` with `design: true` lists them). Never a stand-in (Inter, Georgia, Helvetica or a "close" Google font) when the site has a font file. A site set in a system font (Arial, Georgia) has none: use the `font_faces` `research_site` gives for it, or the closest Google Font when it gives none, and never ask for a file.
 - Each face in the role the site gives it: the hero face only for the H1 when that is how the site uses it, the section-heading face for H2s, the body face for copy and buttons, with the site's weights, case and letter spacing.
 - No widows: a heading never ends on a line with one short word. Put `text-wrap: balance` on every heading and break the headline's lines by hand so each is a whole phrase; the check fails a widow.
 - Headline lines never touch. Set line-height from the font's real letters (figures, "$" and descenders included) at both widths; the check fails overlapping lines.
@@ -30,6 +35,7 @@ Every one of these came from a real correction. They apply to every email. `chec
 - The button links to the site's main action: its buy page, its membership page, its quiz. Never a side page.
 - Nothing sits beside a button on its line: no price, note or second link.
 - The button never blends in. Nothing next to it shares its colour (no black card beside a black button). It is the highest-contrast thing in its area.
+- Keep the button as the brand's site draws it. Never add an outline, stroke, glow or shadow the site's own button does not have. When its colour is weak on the ground, change what is behind it (a lighter or darker card or ground) or use the site's other button style.
 - Button shape and type follow the brand's site. So does its colour, when that colour stands out on every hero of the flow. When it does not, contrast wins: use the site's next button style (most sites have a light and a dark one). The shape, size and type are locked across the flow; the fill may flip between that light and dark pair, so a dark hero gets the light button and a light hero the dark one. Never drop the best photo to keep one fill.
 
 ## Hero and photos
@@ -45,6 +51,7 @@ Every one of these came from a real correction. They apply to every email. `chec
 - Every photo in an email shares the hero's light and colour.
 
 ## Layout
+- The ground is one exact colour from the site's list, never a near match picked to blend with a photo's backdrop. When the photo's backdrop is tan, beige or brown and the brand's is not, use another photo or extend this one into the brand colour. The footer follows the site's own footer or main brand colour, not a dark brown or black the site does not use as a background.
 - Ground colours come from the brand's own palette: the colours the site uses for its backgrounds, as `research_site` lists them. Never a colour sampled from a photo (no brown or beige ground because the photo is warm). Choose a hero photo whose backdrop already is a brand colour, or extend it into one.
 - One continuous ground from logo to footer. One equal gap between headline, line, pill and button, and between sections.
 - Flowing and cohesive: the whole email reads as one piece. One ground colour carries from the hero to the footer; a section that needs contrast is an inset rounded panel on that ground, never a new full-width band. The same card style, corner radius and gap all the way down.
@@ -70,7 +77,7 @@ Every one of these came from a real correction. They apply to every email. `chec
 - Solid brand colour with a hard top edge: the site's own footer colour, or its darkest brand colour. The small legal text must read easily on it.
 - The big footer logo is the header wordmark.
 - Three stacked outline pill links, about 168 by 44, from the site's own navigation ("Shop all", "The science", "Reviews").
-- Solid social glyphs in the footer's text colour, no circles around them, linking to the brand's real profiles: only the networks the site links to (more glyphs are in `components.html`).
+- Solid social glyphs in the footer's text colour, no circles around them, linking to the brand's real profiles: only the networks the site links to (more glyphs are in `components.html`). A site that links to none gets a footer without the row: never guess a profile, never hold the email to ask for one.
 - `{{ organization.full_address }}` exactly as written, then an underlined Unsubscribe.
 - No "you're getting this because" line.
 - Disclaimers and fine print (12 to 14px) go on their own line right above the footer, never inside it and never tucked under a button mid-email. After the closing button's section is where it belongs.

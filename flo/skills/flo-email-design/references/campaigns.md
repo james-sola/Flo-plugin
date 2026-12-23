@@ -9,7 +9,7 @@ Campaigns are where volume and variety matter. A brand that sends the same email
 ## Lead emails
 - Every lead email carries the **hero offer** (the live sale, else the welcome offer; never "when you register"), but each one **leads with a different angle that gives value**: it solves or explains the pain the product fixes, with authority (an expert, the science, data from the site).
 - Angles come from the brand's own site first: the homepage's reasons and USPs, its proof, its stories, its blog. Cite the page in `plan.md`. Generic tips only when the site has nothing.
-- Angles are about the reader's pains, doubts and dream outcomes, with a seasonal hook where it is real ("the 3pm slump", "staying focused in the darker months"). Never about the brand's process ("what happens at your appointment").
+- Angles come from the deep job and fears in `research/positioning.md` when it has them (who the reader is trying to be, what they worry about), then the reader's pains, doubts and dream outcomes, with a seasonal hook where it is real ("the 3pm slump", "staying focused in the darker months"). Never about the brand's process ("what happens at your appointment").
 - The button is the site's main action.
 
 ## The month's arc

@@ -181,7 +181,7 @@ MEASURE = r"""
       if (Math.abs(b.x + b.w / 2 - innerWidth / 2) > 10) warn('button "' + t.slice(0, 30) + '" is not centred');
       if (b.h < 44) warn('button "' + t.slice(0, 30) + '" is under 44px tall');
       var fill = solid(cta), g = ground(cta);
-      if (fill && g !== 'image' && contrast(fill, g) < 2.2) fail('button "' + t.slice(0, 30) + '" blends into its background');
+      if (fill && g !== 'image' && contrast(fill, g) < 2.2) fail('button "' + t.slice(0, 30) + '" blends into its background: change the card or ground behind it, or use the other button style from the site, never an outline');
       // Nothing beside a button, and nothing next to it in its own colour.
       Array.prototype.forEach.call(root.querySelectorAll('a,p,span,div,img,h2,h3,li'), function (el) {
         if (el === cta || el.contains(cta) || cta.contains(el) || inFooter(el)) return;
@@ -239,9 +239,10 @@ MEASURE = r"""
       var fam = famOf(getComputedStyle(pair[1]).fontFamily);
       if (!fam || famSeen[fam]) return;
       famSeen[fam] = 1;
-      if (/^(helvetica( neue)?|sf pro.*|segoe ui|avenir( next)?|san francisco)$/i.test(fam)) {
-        // A system font draws only with a file of its own (research_site lists Flo's for Helvetica).
-        if (!fileLoaded(fam)) warn('the ' + pair[0] + ' font "' + fam + '" is only on some computers: load the font_faces research_site gave for it with @font-face');
+      if (/^(helvetica( neue)?|arial|sf pro.*|segoe ui|avenir( next)?|san francisco|georgia|times( new roman)?|verdana|tahoma|trebuchet ms|courier( new)?|calibri|cambria|system-ui|-apple-system|blinkmacsystemfont)$/i.test(fam)) {
+        // A system font has no web file, so the site is not at fault and nobody can send one: it
+        // never fails an email (Arial, 2026-12-21). Flo hosts files for Helvetica and Arial.
+        if (!fileLoaded(fam)) warn('the ' + pair[0] + ' font "' + fam + '" is a system font, only on some computers: load the font_faces research_site gave for it with @font-face, or the closest Google Font when it gave none');
       }
       else if (!drawnHere(fam, pair[1])) fail('the ' + pair[0] + ' font "' + fam + '" did not load, so a fallback shows: load the site\'s own font file with @font-face (research_site with design: true lists them), never a stand-in');
     });
@@ -363,7 +364,7 @@ MEASURE = r"""
       var pills = Array.prototype.filter.call(footer.querySelectorAll('a'), function (a) { var s = getComputedStyle(a); return parseFloat(s.borderTopWidth) >= 1 && parseFloat(s.borderTopLeftRadius) >= 16 && text(a); });
       if (pills.length !== 3) warn('footer should have 3 stacked outline pill links (found ' + pills.length + ')');
       else if (Math.abs(box(pills[0]).y - box(pills[1]).y) < 10) warn('footer pill links should be stacked, not in a row');
-      if (!footer.querySelector('svg, img[alt], a[aria-label]')) fail('footer is missing social icons');
+      if (!footer.querySelector('svg, img[alt], a[aria-label]')) warn('footer has no social icons: add the networks the brand\'s site links to. If it links to none, leave them out: never guess a profile and never ask for one');
       if (!footer.querySelector('[data-flo="footer-logo"], img, svg')) warn('footer is missing the wordmark');
       if (!solid(footer)) warn('footer should be a solid brand colour with a hard top edge');
       if (/gradient/.test(getComputedStyle(footer).backgroundImage)) fail('gradient in the footer');

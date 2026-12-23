@@ -9,6 +9,13 @@ The person used to catch these by eye and say so. Now you do. For every email, a
 
 ## The list
 
+**The words (first, before the design)**
+- These are for words you wrote for this request. On an edit, or with copy the person supplied, leave the other words exactly as they are and mention a weak heading in your reply instead.
+- List the subject and every heading on their own. For each, name the benefit, the proof or the doubt it answers. One that has none is rewritten.
+- Put a rival's name on each. One that still works is too generic: rewrite it on something only this brand can say.
+- Read them next to the brand's own lines. One that sounds like any other shop is rewritten in this brand's voice.
+- Read only the headings, top to bottom: they make the case for buying on their own, in an order that builds.
+
 **The fold (part 1, phone and desktop)**
 - Striking in one second: a real photo, the promise or offer huge, the button obvious.
 - The type sits on the photo's own backdrop. You cannot see where the photo was extended.
@@ -46,4 +53,4 @@ The person used to catch these by eye and say so. Now you do. For every email, a
 - Welcome email 1 shows the core offer and the product range.
 
 **The footer**
-- Brand colour, hard edge, big wordmark, three stacked outline pills, solid social glyphs, address, underlined Unsubscribe. Fine print right above it.
+- Brand colour, hard edge, big wordmark, three stacked outline pills, solid social glyphs (only when the site links to its profiles), address, underlined Unsubscribe. Fine print right above it.
